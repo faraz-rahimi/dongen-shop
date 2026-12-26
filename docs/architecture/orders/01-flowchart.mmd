@@ -1,0 +1,18 @@
+flowchart TD
+    A([Start]) --> B[Customer reviews cart]
+    B --> C[Frontend sends POST /api/orders]
+    C --> D[Authenticate user]
+    D --> E{Authenticated?}
+    E -->|No| X[Return 401 Unauthorized]
+    E -->|Yes| F[Validate request schema]
+    F --> G{Request valid?}
+    G -->|No| Y[Return 400 Bad Request]
+    G -->|Yes| H[Load product data and prices from database]
+    H --> I[Check stock and product availability]
+    I --> J{Items available?}
+    J -->|No| Z[Return 409 Conflict]
+    J -->|Yes| K[Calculate totals on server]
+    K --> L[Create order in database transaction]
+    L --> M[Reserve or decrement stock atomically]
+    M --> N[Return 201 Created with order summary]
+    N --> O([End])

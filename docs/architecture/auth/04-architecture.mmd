@@ -1,0 +1,20 @@
+flowchart LR
+    subgraph Client
+        A[Login UI]
+        B[Auth state]
+    end
+    subgraph Server
+        C[API routes]
+        D[Authentication middleware]
+        E[Auth service]
+    end
+    subgraph Storage
+        F[(User database)]
+        G[(Session store)]
+    end
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    E --> G

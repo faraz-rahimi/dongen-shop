@@ -1,0 +1,11 @@
+sequenceDiagram
+    actor User
+    participant FE as Frontend
+    participant API as Backend API
+    participant DB as Database
+    User->>FE: Enter credentials
+    FE->>API: POST /login
+    API->>DB: Find user and verify password
+    DB-->>API: User record / result
+    API-->>FE: Success or error response
+    FE-->>User: Show result

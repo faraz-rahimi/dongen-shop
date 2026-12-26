@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f6f4;
+  --foreground: #171717;
+  --header-bg: #14261c;
+  --header-bg-deep: #0c1812;
+  --header-fg: #e7f0e8;
+  --header-branch: #07110c;
+  --header-leaf: #1e4632;
+  --header-leaf-soft: #2f5a42;
+  --header-control-bg: #0d1b14;
+  --header-control-fg: #d7e7db;
+  --header-control-border: #3d684e;
+  --header-edge: #243d30;
+  --header-shadow: #061009;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-header-bg: var(--header-bg);
+  --color-header-bg-deep: var(--header-bg-deep);
+  --color-header-fg: var(--header-fg);
+  --color-header-branch: var(--header-branch);
+  --color-header-leaf: var(--header-leaf);
+  --color-header-leaf-soft: var(--header-leaf-soft);
+  --color-header-control-bg: var(--header-control-bg);
+  --color-header-control-fg: var(--header-control-fg);
+  --color-header-control-border: var(--header-control-border);
+  --color-header-edge: var(--header-edge);
+  --color-header-shadow: var(--header-shadow);
+  --shadow-header: 0 10px 24px var(--header-shadow);
+  --font-sans: var(--font-vazirmatn);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-vazirmatn), sans-serif;
+}

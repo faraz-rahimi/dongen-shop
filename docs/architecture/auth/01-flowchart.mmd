@@ -1,0 +1,9 @@
+flowchart TD
+    A([Start]) --> B[Enter email and password]
+    B --> C[Send login request to API]
+    C --> D{Credentials valid?}
+    D -->|Yes| E[Create session or issue token]
+    E --> F[Open dashboard]
+    F --> G([End])
+    D -->|No| H[Show login error]
+    H --> B
