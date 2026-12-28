@@ -30,12 +30,6 @@ export function ProductsSection() {
     <section className="bg-background pb-14 sm:pb-20">
       <div className="mx-auto max-w-6xl">
         <div className="mb-5 flex items-end justify-between gap-3 px-4 sm:mb-7 sm:px-5">
-          <div>
-            <h2 className="text-[clamp(1.35rem,5.8vw,1.875rem)] font-black leading-tight text-emerald-950 dark:text-emerald-50">
-              پرفروش‌های هفته
-            </h2>
-          </div>
-
           <div className="flex shrink-0 items-center gap-2">
             <button
               aria-label="محصول قبلی"
