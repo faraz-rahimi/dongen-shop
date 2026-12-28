@@ -14,6 +14,7 @@ export function HeaderSkeleton() {
         <div className="col-start-2 row-start-1 flex items-center justify-end gap-2 sm:col-start-3 sm:row-start-1 sm:gap-3">
           <div className="h-4 w-10 rounded-full bg-header-leaf-soft/50 sm:h-5 sm:w-12" />
           <div className="h-11 w-20 rounded-full bg-header-control-bg sm:w-24" />
+          <div className="h-11 w-11 shrink-0 rounded-full bg-header-control-bg" />
         </div>
       </div>
     </header>

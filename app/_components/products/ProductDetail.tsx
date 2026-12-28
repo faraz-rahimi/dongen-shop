@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { categories } from "@/app/data/categories";
 import { products, type Product } from "@/app/data/products";
+import { AddToCartControl } from "../cart/AddToCartControl";
 import { surfaceClass } from "../ui/styles";
 import { RelatedProductsSlider } from "./RelatedProductsSlider";
 
@@ -138,12 +139,11 @@ export function ProductDetail({ product }: { product: Product }) {
             </span>
           </span>
 
-          <button
-            className="inline-flex h-12 min-w-0 flex-1 cursor-pointer items-center justify-center rounded-lg bg-emerald-800 px-4 text-[clamp(0.85rem,3.8vw,1rem)] font-bold leading-none text-white shadow-sm shadow-emerald-900/20 transition-all duration-200 hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-emerald-600 dark:hover:bg-emerald-500 dark:focus-visible:outline-emerald-400 sm:max-w-md"
-            type="button"
-          >
-            افزودن به سبد خرید
-          </button>
+          <AddToCartControl
+            productId={product.id}
+            productName={product.name}
+            variant="detail"
+          />
         </div>
       </nav>
     </>

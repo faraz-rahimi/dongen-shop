@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Product } from "@/app/data/products";
-import { primaryButtonClass, surfaceClass } from "../ui/styles";
+import { AddToCartControl } from "../cart/AddToCartControl";
+import { surfaceClass } from "../ui/styles";
 
 const priceFormatter = new Intl.NumberFormat("fa-IR");
 
@@ -57,12 +58,10 @@ export function ProductCard({ product }: { product: Product }) {
               تومان
             </span>
           </div>
-          <button
-            className={`${primaryButtonClass} relative z-10 w-full sm:w-auto`}
-            type="button"
-          >
-            افزودن به سبد
-          </button>
+          <AddToCartControl
+            productId={product.id}
+            productName={product.name}
+          />
         </div>
       </div>
     </article>

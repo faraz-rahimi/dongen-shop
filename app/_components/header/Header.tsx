@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CartLink } from "./CartLink";
 import { SearchBox } from "./SearchBox";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -67,6 +68,7 @@ export function Header() {
             ورود
           </Link>
           <ThemeToggle />
+          <CartLink />
         </div>
       </div>
     </header>

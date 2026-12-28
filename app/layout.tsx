@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Vazirmatn } from "next/font/google";
+import { CartHydrator } from "./_components/cart/CartHydrator";
 import "./globals.css";
 
 const vazirmatn = Vazirmatn({
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <CartHydrator />
         {children}
       </body>
     </html>
