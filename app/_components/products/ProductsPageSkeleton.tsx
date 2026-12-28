@@ -31,6 +31,12 @@ export function ProductsPageSkeleton() {
             </div>
             <div className={`h-4 w-4 rounded-full ${skeletonStrongClass}`} />
           </div>
+          <div className="mt-3 border-t border-emerald-900/10 pt-3 dark:border-white/10">
+            <div className="flex items-center justify-between gap-2 px-1 py-1.5">
+              <div className={`h-5 w-24 rounded-lg ${skeletonStrongClass}`} />
+              <div className={`h-4 w-4 rounded-full ${skeletonStrongClass}`} />
+            </div>
+          </div>
         </div>
 
         <div className="flex flex-col gap-8 sm:gap-10">

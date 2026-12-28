@@ -2,12 +2,23 @@
 
 import { useState } from "react";
 import { categories, type CategoryId } from "@/app/data/categories";
-import { products } from "@/app/data/products";
+import { filterProducts, products } from "@/app/data/products";
 import { Header } from "../_components/header/Header";
 import { ProductCard } from "../_components/products/ProductCard";
-import { primaryButtonClass, surfaceClass } from "../_components/ui/styles";
+import {
+  primaryButtonClass,
+  rangeInputClass,
+  surfaceClass,
+} from "../_components/ui/styles";
 
 const countFormatter = new Intl.NumberFormat("fa-IR");
+
+const PRICE_MIN = Math.min(...products.map((product) => product.price));
+const PRICE_MAX = Math.max(...products.map((product) => product.price));
+const PRICE_STEP = 5000;
+
+const priceInputClass =
+  "h-10 w-full rounded-xl border border-emerald-900/10 bg-background px-2.5 text-[clamp(0.78rem,3.2vw,0.9rem)] font-bold text-emerald-950 outline-none transition-colors focus:border-emerald-500 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-emerald-700 dark:border-white/10 dark:bg-emerald-950/40 dark:text-emerald-50 dark:focus-visible:outline-emerald-400";
 
 const categoryGroups = categories.map((category) => ({
   category,
@@ -27,18 +38,80 @@ export default function ProductsPage() {
     );
   }
 
-  function selectAllCategories() {
-    setSelectedCategories(categories.map((category) => category.id));
-  }
+  const [minPrice, setMinPrice] = useState(PRICE_MIN);
+  const [maxPrice, setMaxPrice] = useState(PRICE_MAX);
+  const [minPriceInput, setMinPriceInput] = useState(String(PRICE_MIN));
+  const [maxPriceInput, setMaxPriceInput] = useState(String(PRICE_MAX));
 
   const allSelected = selectedCategories.length === categories.length;
 
   function toggleAllCategories() {
-    setSelectedCategories(allSelected ? [] : categories.map((category) => category.id));
+    setSelectedCategories(
+      allSelected ? [] : categories.map((category) => category.id),
+    );
   }
-  const visibleGroups = categoryGroups.filter(({ category }) =>
-    selectedCategories.includes(category.id),
-  );
+
+  function applyPriceRange(nextMin: number, nextMax: number) {
+    setMinPrice(nextMin);
+    setMaxPrice(nextMax);
+    setMinPriceInput(String(nextMin));
+    setMaxPriceInput(String(nextMax));
+  }
+
+  function updateMinPrice(value: number) {
+    applyPriceRange(Math.min(value, maxPrice), maxPrice);
+  }
+
+  function updateMaxPrice(value: number) {
+    applyPriceRange(minPrice, Math.max(value, minPrice));
+  }
+
+  function commitMinPriceInput() {
+    const parsed = Number(minPriceInput);
+    const nextMin =
+      minPriceInput.trim() !== "" && Number.isFinite(parsed)
+        ? Math.min(Math.max(parsed, PRICE_MIN), maxPrice)
+        : minPrice;
+    applyPriceRange(nextMin, maxPrice);
+  }
+
+  function commitMaxPriceInput() {
+    const parsed = Number(maxPriceInput);
+    const nextMax =
+      maxPriceInput.trim() !== "" && Number.isFinite(parsed)
+        ? Math.max(Math.min(parsed, PRICE_MAX), minPrice)
+        : maxPrice;
+    applyPriceRange(minPrice, nextMax);
+  }
+
+  function resetFilters() {
+    setSelectedCategories(categories.map((category) => category.id));
+    applyPriceRange(PRICE_MIN, PRICE_MAX);
+  }
+
+  const selectedCategoryNames = categories
+    .filter((category) => selectedCategories.includes(category.id))
+    .map((category) => category.name);
+
+  const filteredProducts = filterProducts(products, {
+    categories: selectedCategoryNames,
+    minPrice,
+    maxPrice,
+  });
+
+  const visibleGroups = categoryGroups
+    .map(({ category }) => ({
+      category,
+      products: filteredProducts.filter(
+        (product) => product.category === category.name,
+      ),
+    }))
+    .filter(({ products: groupProducts }) => groupProducts.length > 0);
+
+  const priceSpan = PRICE_MAX - PRICE_MIN;
+  const minPercent = ((minPrice - PRICE_MIN) / priceSpan) * 100;
+  const maxPercent = ((maxPrice - PRICE_MIN) / priceSpan) * 100;
+  const isPriceFiltered = minPrice > PRICE_MIN || maxPrice < PRICE_MAX;
 
   return (
     <>
@@ -154,20 +227,138 @@ export default function ProductsPage() {
                   </div>
                 </div>
               </details>
+
+              <details className="group mt-3 border-t border-emerald-900/10 pt-3 dark:border-white/10">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-xl px-1 py-1.5 text-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:text-emerald-50 dark:focus-visible:outline-emerald-400 [&::-webkit-details-marker]:hidden">
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span className="text-[clamp(1rem,4.2vw,1.15rem)] font-black">
+                      محدوده قیمت
+                    </span>
+                    {isPriceFiltered && (
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400"
+                      />
+                    )}
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-emerald-700 transition-transform group-open:rotate-180 dark:text-emerald-300"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </summary>
+
+                <div className="mt-3">
+                  <div className="flex items-end gap-2">
+                    <label className="flex min-w-0 flex-1 flex-col gap-1">
+                      <span className="text-[clamp(0.68rem,2.8vw,0.78rem)] font-semibold text-emerald-900/65 dark:text-emerald-100/65">
+                        از (تومان)
+                      </span>
+                      <input
+                        className={priceInputClass}
+                        inputMode="numeric"
+                        onBlur={commitMinPriceInput}
+                        onChange={(event) =>
+                          setMinPriceInput(
+                            event.target.value.replace(/[^\d]/g, ""),
+                          )
+                        }
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter") event.currentTarget.blur();
+                        }}
+                        value={minPriceInput}
+                      />
+                    </label>
+                    <span className="pb-2.5 text-emerald-900/40 dark:text-emerald-100/40">
+                      —
+                    </span>
+                    <label className="flex min-w-0 flex-1 flex-col gap-1">
+                      <span className="text-[clamp(0.68rem,2.8vw,0.78rem)] font-semibold text-emerald-900/65 dark:text-emerald-100/65">
+                        تا (تومان)
+                      </span>
+                      <input
+                        className={priceInputClass}
+                        inputMode="numeric"
+                        onBlur={commitMaxPriceInput}
+                        onChange={(event) =>
+                          setMaxPriceInput(
+                            event.target.value.replace(/[^\d]/g, ""),
+                          )
+                        }
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter") event.currentTarget.blur();
+                        }}
+                        value={maxPriceInput}
+                      />
+                    </label>
+                  </div>
+
+                  <div className="relative mt-4 h-5" dir="ltr">
+                    <div className="absolute left-0 right-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-emerald-100 dark:bg-emerald-900/60" />
+                    <div
+                      className="absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-emerald-600 dark:bg-emerald-400"
+                      style={{
+                        left: `${minPercent}%`,
+                        right: `${100 - maxPercent}%`,
+                      }}
+                    />
+                    <input
+                      aria-label="کمترین قیمت"
+                      className={rangeInputClass}
+                      max={PRICE_MAX}
+                      min={PRICE_MIN}
+                      onChange={(event) =>
+                        updateMinPrice(Number(event.target.value))
+                      }
+                      step={PRICE_STEP}
+                      type="range"
+                      value={minPrice}
+                    />
+                    <input
+                      aria-label="بیشترین قیمت"
+                      className={rangeInputClass}
+                      max={PRICE_MAX}
+                      min={PRICE_MIN}
+                      onChange={(event) =>
+                        updateMaxPrice(Number(event.target.value))
+                      }
+                      step={PRICE_STEP}
+                      type="range"
+                      value={maxPrice}
+                    />
+                  </div>
+
+                  <div className="mt-2 flex items-center justify-between text-[clamp(0.66rem,2.7vw,0.76rem)] font-semibold text-emerald-700/75 dark:text-emerald-300/75">
+                    <span>{countFormatter.format(minPrice)} تومان</span>
+                    <span>{countFormatter.format(maxPrice)} تومان</span>
+                  </div>
+                </div>
+              </details>
             </aside>
 
             <div className="flex flex-col gap-8 sm:gap-10">
               {visibleGroups.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/60 px-4 py-10 text-center dark:border-emerald-800 dark:bg-emerald-950/40">
                   <p className="text-[clamp(0.95rem,4vw,1.1rem)] font-bold text-emerald-950 dark:text-emerald-50">
-                    هیچ دسته‌بندی‌ای انتخاب نشده
+                    {selectedCategories.length === 0
+                      ? "هیچ دسته‌بندی‌ای انتخاب نشده"
+                      : "محصولی با این فیلترها پیدا نشد"}
                   </p>
                   <p className="mt-2 text-[clamp(0.75rem,3vw,0.9rem)] leading-6 text-emerald-900/65 dark:text-emerald-100/65">
-                    برای دیدن محصولات حداقل یک دسته‌بندی را انتخاب کن.
+                    {selectedCategories.length === 0
+                      ? "برای دیدن محصولات حداقل یک دسته‌بندی را انتخاب کن."
+                      : "دسته‌بندی یا محدودهٔ قیمت را تغییر بده تا محصولات نمایش داده شوند."}
                   </p>
                   <button
                     className={`${primaryButtonClass} mt-4`}
-                    onClick={selectAllCategories}
+                    onClick={resetFilters}
                     type="button"
                   >
                     نمایش همهٔ محصولات

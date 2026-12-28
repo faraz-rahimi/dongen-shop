@@ -12,3 +12,6 @@ export const surfaceClass =
 
 export const skeletonStrongClass = "bg-emerald-100 dark:bg-emerald-900/60";
 export const skeletonSoftClass = "bg-emerald-50 dark:bg-emerald-900/30";
+
+export const rangeInputClass =
+  "pointer-events-none absolute inset-0 h-5 w-full appearance-none bg-transparent [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-emerald-700 [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:shadow-md [&::-moz-range-track]:bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-emerald-700 [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-md dark:[&::-moz-range-thumb]:border-emerald-400 dark:[&::-moz-range-thumb]:bg-emerald-950 dark:[&::-webkit-slider-thumb]:border-emerald-400 dark:[&::-webkit-slider-thumb]:bg-emerald-950";
