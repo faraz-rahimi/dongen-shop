@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterProducts, products } from "./products";
+import { filterProducts, products, searchProducts } from "./products";
 
 describe("filterProducts", () => {
   it("returns all products when every category and price is allowed", () => {
@@ -98,5 +98,32 @@ describe("filterProducts", () => {
         maxPrice: 520000,
       }),
     ).toEqual([]);
+  });
+});
+
+describe("searchProducts", () => {
+  it("returns an empty list for an empty query", () => {
+    expect(searchProducts(products, "   ")).toEqual([]);
+  });
+
+  it("matches products by their name", () => {
+    const result = searchProducts(products, "شبدر");
+
+    expect(result.map((product) => product.id)).toContain(
+      "lucky-clover-keychain",
+    );
+  });
+
+  it("matches products by their category", () => {
+    const result = searchProducts(products, "گوشواره");
+
+    expect(result).toHaveLength(10);
+    expect(result.every((product) => product.category === "گوشواره")).toBe(
+      true,
+    );
+  });
+
+  it("returns an empty list when nothing matches", () => {
+    expect(searchProducts(products, "ناموجود")).toEqual([]);
   });
 });

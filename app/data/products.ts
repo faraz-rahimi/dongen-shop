@@ -34,3 +34,28 @@ export function filterProducts(
     return inCategory && inPriceRange;
   });
 }
+
+// O(n) linear search over products; matches either the product name or category.
+export function searchProducts(
+  allProducts: readonly Product[],
+  query: string,
+): Product[] {
+  const normalizedQuery = query.trim().toLocaleLowerCase("fa-IR");
+  if (!normalizedQuery) return [];
+
+  const matches: Product[] = [];
+  for (const product of allProducts) {
+    const nameMatches = product.name
+      .toLocaleLowerCase("fa-IR")
+      .includes(normalizedQuery);
+    const categoryMatches = product.category
+      .toLocaleLowerCase("fa-IR")
+      .includes(normalizedQuery);
+
+    if (nameMatches || categoryMatches) {
+      matches.push(product);
+    }
+  }
+
+  return matches;
+}

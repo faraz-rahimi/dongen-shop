@@ -16,6 +16,7 @@ const { useSearchParamsMock } = vi.hoisted(() => ({
 }));
 
 vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn() }),
   useSearchParams: useSearchParamsMock,
 }));
 

@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { SearchBox } from "./SearchBox";
 import { ThemeToggle } from "./ThemeToggle";
 
 function HeaderFoliage() {
   return (
     <svg
-      className="pointer-events-none absolute inset-0 z-0 h-full w-full"
+      className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-hidden"
       viewBox="0 0 1200 96"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
@@ -44,18 +45,23 @@ function HeaderFoliage() {
 
 export function Header() {
   return (
-    <header className="relative isolate min-h-16 overflow-hidden border-b border-header-edge bg-linear-to-b from-header-bg to-header-bg-deep text-header-fg shadow-header sm:min-h-19">
+    <header className="relative isolate z-30 border-b border-header-edge bg-linear-to-b from-header-bg to-header-bg-deep text-header-fg shadow-header">
       <HeaderFoliage />
-      <div className="relative z-10 flex min-h-16 items-center justify-between gap-2 px-3 py-2.5 sm:min-h-19 sm:gap-4 sm:px-4 sm:py-3">
+      <div className="relative z-10 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2.5 px-3 py-2.5 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-4 sm:px-4 sm:py-3">
         <Link
-          className="text-[clamp(1.05rem,4.8vw,1.35rem)] font-bold tracking-[0.01em] text-header-fg no-underline [text-shadow:0_1px_2px_var(--color-header-shadow)] transition-colors  focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-solid focus-visible:outline-header-control-border"
+          className="col-start-1 row-start-1 text-[clamp(1.05rem,4.8vw,1.35rem)] font-bold tracking-[0.01em] text-header-fg no-underline [text-shadow:0_1px_2px_var(--color-header-shadow)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-solid focus-visible:outline-header-control-border"
           href="/"
         >
           دانجن شاپ
         </Link>
-        <div className="flex items-center gap-2 sm:gap-3">
+
+        <div className="col-span-2 row-start-2 min-w-0 sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:mx-auto sm:w-full sm:max-w-xl">
+          <SearchBox />
+        </div>
+
+        <div className="col-start-2 row-start-1 flex items-center justify-end gap-2 sm:col-start-3 sm:row-start-1 sm:gap-3">
           <Link
-            className="text-[clamp(0.78rem,3.4vw,1rem)] font-semibold text-header-fg no-underline transition-colors  focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-solid focus-visible:outline-header-control-border"
+            className="text-[clamp(0.78rem,3.4vw,1rem)] font-semibold text-header-fg no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-solid focus-visible:outline-header-control-border"
             href="/login"
           >
             ورود
