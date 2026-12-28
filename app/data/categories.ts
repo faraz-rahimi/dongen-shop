@@ -1,17 +1,4 @@
-export type CategoryId =
-  | "keychain"
-  | "earrings"
-  | "necklace"
-  | "phone-charm"
-  | "bracelet";
-
-export type Category = {
-  id: CategoryId;
-  name: string;
-  description: string;
-};
-
-export const categories: Category[] = [
+export const categories = [
   {
     id: "keychain",
     name: "آویز کلید",
@@ -37,4 +24,11 @@ export const categories: Category[] = [
     name: "دستبند",
     description: "لطیف و کیوت",
   },
-];
+] as const satisfies readonly {
+  id: string;
+  name: string;
+  description: string;
+}[];
+
+export type Category = (typeof categories)[number];
+export type CategoryId = Category["id"];

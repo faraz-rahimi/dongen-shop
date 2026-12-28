@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-
-const PRODUCTS_HREF = "";
+import { primaryButtonClass } from "../ui/styles";
 
 export function Hero() {
   return (
@@ -20,14 +19,14 @@ export function Hero() {
           </h1>
 
           <p className="max-w-lg text-[clamp(0.85rem,3.8vw,1.125rem)] leading-[1.95] text-emerald-900/75 dark:text-emerald-100/75 sm:leading-8">
-            با اکسسوری‌های دست‌چین‌شدهٔ دنجن شاپ، یک تکه جادوی کوچک را به
+            با اکسسوری‌های دست‌چین‌شدهٔ دانجن شاپ، یک تکه جادوی کوچک را به
             استایل روزمره‌ات اضافه کن؛ از آویز کلید و گوشواره تا گردنبند و
             دستبند، هر قطعه یک قصهٔ شیرین دارد که منتظر توست.
           </p>
 
           <Link
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald-800 px-6 py-3 text-[clamp(0.85rem,3.6vw,1rem)] font-bold text-white no-underline shadow-lg shadow-emerald-900/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-700 hover:shadow-xl hover:shadow-emerald-900/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 dark:focus-visible:outline-emerald-400 sm:w-auto sm:px-7 sm:py-3.5"
-            href={PRODUCTS_HREF}
+            className={`${primaryButtonClass} w-full shadow-lg shadow-emerald-900/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-emerald-900/25 focus-visible:outline-offset-4 sm:w-auto`}
+            href="/products"
           >
             دیدن محصولات
             <span aria-hidden="true">←</span>

@@ -1,3 +1,5 @@
+import { skeletonStrongClass } from "../ui/styles";
+
 import { ProductCardSkeleton } from "./ProductCardSkeleton";
 
 const SKELETON_CARDS = Array.from({ length: 6 }, (_, index) => index);
@@ -8,12 +10,12 @@ export function ProductsSkeleton() {
       <div className="mx-auto max-w-6xl animate-pulse">
         <div className="mb-5 flex items-end justify-between gap-3 px-4 sm:mb-7 sm:px-5">
           <div className="flex flex-col gap-2.5 sm:gap-3">
-            <div className="h-3.5 w-32 rounded-full bg-emerald-100 dark:bg-emerald-900/60 sm:h-4 sm:w-36" />
-            <div className="h-7 w-48 rounded-xl bg-emerald-100 dark:bg-emerald-900/60 sm:h-8 sm:w-56" />
+            <div className={`h-3.5 w-32 rounded-full ${skeletonStrongClass} sm:h-4 sm:w-36`} />
+            <div className={`h-7 w-48 rounded-xl ${skeletonStrongClass} sm:h-8 sm:w-56`} />
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            <div className="h-9 w-9 rounded-full bg-emerald-100 dark:bg-emerald-900/60 sm:h-10 sm:w-10" />
-            <div className="h-9 w-9 rounded-full bg-emerald-100 dark:bg-emerald-900/60 sm:h-10 sm:w-10" />
+            <div className={`h-11 w-11 rounded-full ${skeletonStrongClass}`} />
+            <div className={`h-11 w-11 rounded-full ${skeletonStrongClass}`} />
           </div>
         </div>
 

@@ -2,10 +2,8 @@
 
 import { useRef } from "react";
 import { products } from "@/app/data/products";
+import { iconButtonClass } from "../ui/styles";
 import { ProductCard } from "./ProductCard";
-
-// TODO: move the full product list to the dedicated products page later.
-const HOME_PRODUCT_LIMIT = 12;
 
 export function ProductsSection() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -24,7 +22,7 @@ export function ProductsSection() {
     });
   }
 
-  const bestsellers = products.slice(0, HOME_PRODUCT_LIMIT);
+  const bestsellers = products.filter((product) => product.badge);
 
   return (
     <section className="bg-background pb-14 sm:pb-20">
@@ -33,7 +31,7 @@ export function ProductsSection() {
           <div className="flex shrink-0 items-center gap-2">
             <button
               aria-label="محصول قبلی"
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-emerald-900/15 bg-white text-lg text-emerald-800 shadow-sm transition-colors hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:border-white/15 dark:bg-emerald-950 dark:text-emerald-200 dark:hover:bg-emerald-900/60 dark:focus-visible:outline-emerald-400 sm:h-10 sm:w-10"
+              className={iconButtonClass}
               onClick={() => scrollByCard("prev")}
               type="button"
             >
@@ -41,7 +39,7 @@ export function ProductsSection() {
             </button>
             <button
               aria-label="محصول بعدی"
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-emerald-900/15 bg-white text-lg text-emerald-800 shadow-sm transition-colors hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:border-white/15 dark:bg-emerald-950 dark:text-emerald-200 dark:hover:bg-emerald-900/60 dark:focus-visible:outline-emerald-400 sm:h-10 sm:w-10"
+              className={iconButtonClass}
               onClick={() => scrollByCard("next")}
               type="button"
             >

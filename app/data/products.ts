@@ -1,14 +1,7 @@
+import { categories } from "./categories";
 import productsData from "./products.json";
 
-export const productCategories = [
-  "آویز کلید",
-  "گوشواره",
-  "گردنبند",
-  "آویز موبایل",
-  "دستبند",
-] as const;
-
-export type ProductCategory = (typeof productCategories)[number];
+export type ProductCategory = (typeof categories)[number]["name"];
 
 export type Product = {
   id: string;
