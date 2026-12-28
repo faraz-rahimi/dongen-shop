@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Product } from "@/app/data/products";
 import { primaryButtonClass, surfaceClass } from "../ui/styles";
 
@@ -5,7 +6,7 @@ const priceFormatter = new Intl.NumberFormat("fa-IR");
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <article className={`group flex h-full flex-col overflow-hidden rounded-2xl ${surfaceClass} transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-900/10 dark:hover:shadow-black/40 sm:rounded-3xl`}>
+    <article className={`group relative flex h-full flex-col overflow-hidden rounded-2xl ${surfaceClass} transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-900/10 dark:hover:shadow-black/40 sm:rounded-3xl`}>
       <div className="relative m-1.5 flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl bg-linear-to-br from-neutral-200 via-neutral-300 to-neutral-400 min-[420px]:aspect-square dark:from-neutral-700 dark:via-neutral-800 dark:to-neutral-900 sm:m-2 sm:rounded-2xl">
         {product.badge && (
           <span className="absolute right-2 top-2 whitespace-nowrap rounded-full bg-emerald-800 px-2 py-0.5 text-[clamp(0.6rem,2.6vw,0.75rem)] font-bold text-white shadow-md dark:bg-emerald-600 sm:right-3 sm:top-3 sm:px-3 sm:py-1">
@@ -36,7 +37,12 @@ export function ProductCard({ product }: { product: Product }) {
           {product.category}
         </span>
         <h3 className="text-[clamp(0.9rem,4vw,1.125rem)] font-bold leading-snug text-emerald-950 dark:text-emerald-50">
-          {product.name}
+          <Link
+            className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700 dark:focus-visible:outline-emerald-400"
+            href={`/products/${product.id}`}
+          >
+            {product.name}
+          </Link>
         </h3>
         <p className="line-clamp-1 text-[clamp(0.72rem,3vw,0.875rem)] leading-5 text-emerald-900/65 dark:text-emerald-100/65 sm:leading-6">
           {product.description}
@@ -52,7 +58,7 @@ export function ProductCard({ product }: { product: Product }) {
             </span>
           </div>
           <button
-            className={`${primaryButtonClass} w-full sm:w-auto`}
+            className={`${primaryButtonClass} relative z-10 w-full sm:w-auto`}
             type="button"
           >
             افزودن به سبد

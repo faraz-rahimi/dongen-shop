@@ -5,7 +5,7 @@ import { primaryButtonClass } from "../ui/styles";
 export function Hero() {
   return (
     <section className="bg-background">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 py-10 sm:gap-10 sm:px-5 sm:py-14 md:grid-cols-2 md:gap-14 md:py-24">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-3 py-6 sm:gap-10 sm:px-4 sm:py-8 md:grid-cols-2 md:gap-14">
         <div className="flex flex-col items-start gap-5 text-right sm:gap-6">
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[clamp(0.7rem,3vw,0.875rem)] font-semibold text-emerald-800 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-200 sm:px-4">
             <span aria-hidden="true">✦</span>

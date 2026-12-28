@@ -63,7 +63,7 @@ function CategoryIcon({ id }: { id: CategoryId }) {
 export function CategoryCard({ category }: { category: Category }) {
   return (
     <Link
-      href={"/"}
+      href={`/products?category=${category.id}`}
       className={`group flex w-full shrink-0 snap-start flex-col items-center gap-2 rounded-2xl ${surfaceClass} px-3 py-4 text-center transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg hover:shadow-emerald-900/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:hover:border-emerald-700 dark:hover:shadow-black/40 dark:focus-visible:outline-emerald-400 sm:gap-2.5 sm:rounded-3xl sm:px-4 sm:py-5`}
     >
       <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-linear-to-br from-emerald-50 to-lime-100 text-emerald-700 transition-transform duration-300 group-hover:scale-110 dark:from-emerald-900 dark:to-lime-950 dark:text-emerald-300 sm:h-12 sm:w-12">

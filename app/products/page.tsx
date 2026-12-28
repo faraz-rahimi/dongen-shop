@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { categories, type CategoryId } from "@/app/data/categories";
 import { filterProducts, products } from "@/app/data/products";
 import { Header } from "../_components/header/Header";
 import { ProductCard } from "../_components/products/ProductCard";
+import { ProductsPageSkeleton } from "../_components/products/ProductsPageSkeleton";
 import {
   primaryButtonClass,
   rangeInputClass,
@@ -26,9 +28,47 @@ const categoryGroups = categories.map((category) => ({
 }));
 
 export default function ProductsPage() {
-  const [selectedCategories, setSelectedCategories] = useState<CategoryId[]>(
-    () => categories.map((category) => category.id),
+  return (
+    <>
+      <Header />
+      <main className="flex-1 bg-background">
+        <Suspense fallback={<ProductsPageSkeleton />}>
+          <ProductsPageContent />
+        </Suspense>
+      </main>
+    </>
   );
+}
+
+function ProductsPageContent() {
+  const searchParams = useSearchParams();
+  const requestedCategoryId = searchParams.get("category");
+  const requestedCategory = categories.find(
+    (category) => category.id === requestedCategoryId,
+  );
+
+  const [selectedCategories, setSelectedCategories] = useState<CategoryId[]>(
+    () =>
+      requestedCategory
+        ? [requestedCategory.id]
+        : categories.map((category) => category.id),
+  );
+  const sectionRefs = useRef<Partial<Record<CategoryId, HTMLElement | null>>>(
+    {},
+  );
+  const hasScrolledRef = useRef(false);
+
+  // Category cards on the home page link here with ?category=<id>.
+  // Scroll to that category's section using its ref.
+  useEffect(() => {
+    if (!requestedCategory || hasScrolledRef.current) return;
+
+    const section = sectionRefs.current[requestedCategory.id];
+    if (!section) return;
+
+    section.scrollIntoView({ behavior: "smooth", block: "start" });
+    hasScrolledRef.current = true;
+  }, [requestedCategory]);
 
   function toggleCategory(categoryId: CategoryId) {
     setSelectedCategories((current) =>
@@ -114,10 +154,7 @@ export default function ProductsPage() {
   const isPriceFiltered = minPrice > PRICE_MIN || maxPrice < PRICE_MAX;
 
   return (
-    <>
-      <Header />
-      <main className="flex-1 bg-background">
-        <div className="mx-auto w-full max-w-[1600px] px-3 py-6 sm:px-4 sm:py-8">
+    <div className="mx-auto w-full max-w-[1600px] px-3 py-6 sm:px-4 sm:py-8">
           <header className="mb-6 flex flex-col items-start gap-1.5 sm:mb-8 sm:gap-2">
             <span className="text-[clamp(0.72rem,3.1vw,0.875rem)] font-bold text-emerald-700 dark:text-emerald-400">
               همهٔ اکسسوری‌ها
@@ -370,7 +407,14 @@ export default function ProductsPage() {
                     const headingId = `category-${category.id}`;
 
                     return (
-                      <section aria-labelledby={headingId} key={category.id}>
+                      <section
+                        aria-labelledby={headingId}
+                        className="scroll-mt-4"
+                        key={category.id}
+                        ref={(element) => {
+                          sectionRefs.current[category.id] = element;
+                        }}
+                      >
                         <div className="mb-4 flex flex-wrap items-end justify-between gap-2 sm:mb-5 sm:gap-3">
                           <div>
                             <h2
@@ -403,7 +447,5 @@ export default function ProductsPage() {
             </div>
           </div>
         </div>
-      </main>
-    </>
   );
 }

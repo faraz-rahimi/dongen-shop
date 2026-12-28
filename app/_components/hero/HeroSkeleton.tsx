@@ -8,7 +8,7 @@ export function HeroSkeleton() {
       className="bg-background"
       role="status"
     >
-      <div className="mx-auto grid max-w-6xl animate-pulse grid-cols-1 items-center gap-8 px-4 py-10 sm:gap-10 sm:px-5 sm:py-14 md:grid-cols-2 md:gap-14 md:py-24">
+      <div className="mx-auto grid max-w-6xl animate-pulse grid-cols-1 items-center gap-8 px-3 py-6 sm:gap-10 sm:px-4 sm:py-8 md:grid-cols-2 md:gap-14">
         <div className="flex flex-col items-start gap-5 sm:gap-6">
           <div className={`h-7 w-36 rounded-full ${skeletonStrongClass} sm:h-8 sm:w-44`} />
           <div className="flex w-full flex-col gap-3">

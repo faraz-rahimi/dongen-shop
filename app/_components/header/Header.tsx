@@ -46,7 +46,7 @@ export function Header() {
   return (
     <header className="relative isolate min-h-16 overflow-hidden border-b border-header-edge bg-linear-to-b from-header-bg to-header-bg-deep text-header-fg shadow-header sm:min-h-19">
       <HeaderFoliage />
-      <div className="relative z-10 flex min-h-16 items-center justify-between gap-2 px-3 py-2.5 sm:min-h-19 sm:gap-4 sm:px-5 sm:py-3">
+      <div className="relative z-10 flex min-h-16 items-center justify-between gap-2 px-3 py-2.5 sm:min-h-19 sm:gap-4 sm:px-4 sm:py-3">
         <Link
           className="text-[clamp(1.05rem,4.8vw,1.35rem)] font-bold tracking-[0.01em] text-header-fg no-underline [text-shadow:0_1px_2px_var(--color-header-shadow)] transition-colors  focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-solid focus-visible:outline-header-control-border"
           href="/"

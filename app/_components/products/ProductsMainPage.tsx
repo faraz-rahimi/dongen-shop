@@ -25,9 +25,9 @@ export function ProductsSection() {
   const bestsellers = products.filter((product) => product.badge);
 
   return (
-    <section className="bg-background pb-14 sm:pb-20">
+    <section className="bg-background py-6 sm:py-8">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-5 flex items-end justify-between gap-3 px-4 sm:mb-7 sm:px-5">
+        <div className="mb-5 flex items-end justify-between gap-3 px-3 sm:mb-7 sm:px-4">
           <div className="flex shrink-0 items-center gap-2">
             <button
               aria-label="محصول قبلی"
@@ -49,7 +49,7 @@ export function ProductsSection() {
         </div>
 
         <div
-          className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 scroll-smooth px-4 pb-4 [scrollbar-width:none] sm:gap-6 sm:scroll-px-5 sm:px-5 [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-3 scroll-smooth px-3 pb-4 [scrollbar-width:none] sm:gap-6 sm:scroll-px-4 sm:px-4 [&::-webkit-scrollbar]:hidden"
           ref={trackRef}
         >
           {bestsellers.map((product) => (
