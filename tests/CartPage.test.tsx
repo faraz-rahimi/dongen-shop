@@ -4,7 +4,7 @@ import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { products } from "@/app/data/products";
 import { useCartStore } from "@/app/store/cartStore";
-import { CartPage } from "./CartPage";
+import { CartPage } from "@/app/_components/cart/CartPage";
 
 vi.mock("next/link", () => ({
   default: ({

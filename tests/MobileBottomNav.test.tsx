@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MOBILE_MEDIA_QUERY } from "@/app/hooks/useIsMobile";
-import { MobileBottomNav } from "./MobileBottomNav";
+import { MobileBottomNav } from "@/app/_components/mobile/MobileBottomNav";
 
 const { pushMock } = vi.hoisted(() => ({ pushMock: vi.fn() }));
 

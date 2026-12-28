@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useCartStore } from "@/app/store/cartStore";
-import { CartLink } from "./CartLink";
+import { CartLink } from "@/app/_components/header/CartLink";
 
 vi.mock("next/link", () => ({
   default: ({

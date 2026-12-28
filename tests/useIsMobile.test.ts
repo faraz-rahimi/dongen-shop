@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { MOBILE_MEDIA_QUERY, useIsMobile } from "./useIsMobile";
+import { MOBILE_MEDIA_QUERY, useIsMobile } from "@/app/hooks/useIsMobile";
 
 const originalMatchMedia = window.matchMedia;
 

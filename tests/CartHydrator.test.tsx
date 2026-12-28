@@ -1,7 +1,7 @@
 import { render, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { CART_STORAGE_KEY, useCartStore } from "@/app/store/cartStore";
-import { CartHydrator } from "./CartHydrator";
+import { CartHydrator } from "@/app/_components/cart/CartHydrator";
 
 describe("CartHydrator", () => {
   beforeEach(() => {

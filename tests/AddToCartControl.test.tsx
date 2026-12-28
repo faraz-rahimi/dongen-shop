@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CART_STORAGE_KEY, useCartStore } from "@/app/store/cartStore";
-import { AddToCartControl } from "./AddToCartControl";
+import { AddToCartControl } from "@/app/_components/cart/AddToCartControl";
 
 const PRODUCT_ID = "lucky-clover-keychain";
 const PRODUCT_NAME = "آویز کلید شبدر شانس";

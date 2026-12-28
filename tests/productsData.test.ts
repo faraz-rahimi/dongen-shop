@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterProducts, products, searchProducts } from "./products";
+import { filterProducts, products, searchProducts } from "@/app/data/products";
 
 describe("filterProducts", () => {
   it("returns all products when every category and price is allowed", () => {

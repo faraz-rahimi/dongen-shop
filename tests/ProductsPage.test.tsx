@@ -9,7 +9,7 @@ import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { products } from "@/app/data/products";
-import ProductsPage from "./page";
+import ProductsPage from "@/app/products/page";
 
 const { useSearchParamsMock } = vi.hoisted(() => ({
   useSearchParamsMock: vi.fn(),

@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { SearchBox } from "./SearchBox";
+import { SearchBox } from "@/app/_components/header/SearchBox";
 
 const { pushMock } = vi.hoisted(() => ({
   pushMock: vi.fn(),

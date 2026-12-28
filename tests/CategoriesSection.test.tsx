@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { categories } from "@/app/data/categories";
-import { CategoriesSection } from "./CategoriesSection";
+import { CategoriesSection } from "@/app/_components/categories/CategoriesSection";
 
 vi.mock("next/link", () => ({
   default: ({

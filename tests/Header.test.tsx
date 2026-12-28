@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { MOBILE_MEDIA_QUERY } from "@/app/hooks/useIsMobile";
-import { Header } from "./Header";
+import { Header } from "@/app/_components/header/Header";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() }),

@@ -3,7 +3,7 @@ import {
   CART_STORAGE_KEY,
   selectTotalQuantity,
   useCartStore,
-} from "./cartStore";
+} from "@/app/store/cartStore";
 
 describe("useCartStore", () => {
   beforeEach(() => {
