@@ -6,10 +6,10 @@ export function CategoriesSection() {
     <section className="bg-background pb-10 pt-2 sm:pb-14 sm:pt-4">
       <div className="mx-auto max-w-6xl">
         <div className="mb-5 px-4 sm:mb-6 sm:px-5">
-          <span className="text-[clamp(0.72rem,3.1vw,0.875rem)] font-bold text-emerald-700">
+          <span className="text-[clamp(0.72rem,3.1vw,0.875rem)] font-bold text-emerald-700 dark:text-emerald-400">
             دنبال چه چیزی می‌گردی؟
           </span>
-          <h2 className="mt-1.5 text-[clamp(1.35rem,5.8vw,1.875rem)] font-black leading-tight text-emerald-950 sm:mt-2">
+          <h2 className="mt-1.5 text-[clamp(1.35rem,5.8vw,1.875rem)] font-black leading-tight text-emerald-950 dark:text-emerald-50 sm:mt-2">
             دسته‌بندی‌ها
           </h2>
         </div>

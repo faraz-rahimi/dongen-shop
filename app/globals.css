@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
+  color-scheme: light;
+
+  /* Light Mode */
   --background: #f4f6f4;
   --foreground: #171717;
+
   --header-bg: #14261c;
   --header-bg-deep: #0c1812;
   --header-fg: #e7f0e8;
@@ -16,6 +22,25 @@
   --header-shadow: #061009;
 }
 
+.dark {
+  color-scheme: dark;
+
+  /* Dark Mode */
+  --background: #101713;
+  --foreground: #e5eee7;
+
+  --header-bg: #0a160f;
+  --header-bg-deep: #060e09;
+  --header-fg: #e7f0e8;
+  --header-branch: #030905;
+  --header-leaf: #193b29;
+  --header-leaf-soft: #28543a;
+  --header-control-bg: #101e15;
+  --header-control-fg: #d7e7db;
+  --header-control-border: #355d42;
+  --header-edge: #1c3425;
+  --header-shadow: #020603;
+}
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -38,4 +63,31 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-vazirmatn), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 30px;
+}
+
+::-webkit-scrollbar-track {
+  background: #14261c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2f5a42;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3e7555;
+}
+
+/* Firefox */
+* {
+  scrollbar-color: #2f5a42 #14261c;
 }

@@ -31,7 +31,7 @@ export function ProductsSection() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-5 flex items-end justify-between gap-3 px-4 sm:mb-7 sm:px-5">
           <div>
-            <h2 className="mt-1.5 text-[clamp(1.35rem,5.8vw,1.875rem)] font-black leading-tight text-emerald-950 sm:mt-2">
+            <h2 className="text-[clamp(1.35rem,5.8vw,1.875rem)] font-black leading-tight text-emerald-950 dark:text-emerald-50">
               پرفروش‌های هفته
             </h2>
           </div>
@@ -39,7 +39,7 @@ export function ProductsSection() {
           <div className="flex shrink-0 items-center gap-2">
             <button
               aria-label="محصول قبلی"
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-emerald-900/15 bg-white text-lg text-emerald-800 shadow-sm transition-colors hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 sm:h-10 sm:w-10"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-emerald-900/15 bg-white text-lg text-emerald-800 shadow-sm transition-colors hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:border-white/15 dark:bg-emerald-950 dark:text-emerald-200 dark:hover:bg-emerald-900/60 dark:focus-visible:outline-emerald-400 sm:h-10 sm:w-10"
               onClick={() => scrollByCard("prev")}
               type="button"
             >
@@ -47,7 +47,7 @@ export function ProductsSection() {
             </button>
             <button
               aria-label="محصول بعدی"
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-emerald-900/15 bg-white text-lg text-emerald-800 shadow-sm transition-colors hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 sm:h-10 sm:w-10"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-emerald-900/15 bg-white text-lg text-emerald-800 shadow-sm transition-colors hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:border-white/15 dark:bg-emerald-950 dark:text-emerald-200 dark:hover:bg-emerald-900/60 dark:focus-visible:outline-emerald-400 sm:h-10 sm:w-10"
               onClick={() => scrollByCard("next")}
               type="button"
             >

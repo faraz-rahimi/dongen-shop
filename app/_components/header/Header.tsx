@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "./ThemeToggle";
 
 function HeaderFoliage() {
   return (
@@ -59,12 +60,7 @@ export function Header() {
           >
             ورود
           </Link>
-          <button
-            className="cursor-pointer rounded-full border border-header-control-border bg-header-control-bg px-2.5 py-1.5 text-[clamp(0.7rem,3.1vw,0.9rem)] text-header-control-fg transition-colors focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-solid focus-visible:outline-header-control-border sm:px-3.5"
-            type="button"
-          >
-            حالت تاریک
-          </button>
+          <ThemeToggle />
         </div>
       </div>
     </header>
