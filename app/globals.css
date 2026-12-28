@@ -4,6 +4,7 @@
 
 :root {
   color-scheme: light;
+  --mobile-bottom-nav-height: 4rem;
 
   /* Light Mode */
   --background: #f4f6f4;
@@ -90,4 +91,12 @@ html {
 /* Firefox */
 * {
   scrollbar-color: #2f5a42 #14261c;
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(
+      var(--mobile-bottom-nav-height) + env(safe-area-inset-bottom)
+    );
+  }
 }

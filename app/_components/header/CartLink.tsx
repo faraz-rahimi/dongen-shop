@@ -5,6 +5,7 @@ import {
   selectTotalQuantity,
   useCartStore,
 } from "@/app/store/cartStore";
+import { headerIconButtonClass } from "../ui/styles";
 
 const countFormatter = new Intl.NumberFormat("fa-IR");
 
@@ -16,11 +17,7 @@ export function CartLink() {
       : "سبد خرید";
 
   return (
-    <Link
-      aria-label={label}
-      className="relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-header-control-border bg-header-control-bg text-header-control-fg no-underline transition-colors hover:border-header-leaf-soft hover:bg-header-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-header-control-border"
-      href="/cart"
-    >
+    <Link aria-label={label} className={headerIconButtonClass} href="/cart">
       <svg
         aria-hidden="true"
         className="h-5 w-5"

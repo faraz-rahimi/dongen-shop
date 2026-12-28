@@ -7,6 +7,9 @@ export const primaryButtonClass = `${buttonSizeClass} bg-emerald-800 text-white 
 export const iconButtonClass =
   "inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-emerald-900/15 bg-white text-[clamp(1rem,4.5vw,1.15rem)] leading-none text-emerald-800 shadow-sm transition-colors hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:border-white/15 dark:bg-emerald-950 dark:text-emerald-200 dark:hover:bg-emerald-900/60 dark:focus-visible:outline-emerald-400";
 
+export const headerIconButtonClass =
+  "relative inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-header-control-border bg-header-control-bg text-header-control-fg no-underline transition-colors hover:border-header-leaf-soft hover:bg-header-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-header-control-border";
+
 export const surfaceClass =
   "border border-emerald-900/10 bg-white shadow-sm shadow-emerald-900/5 dark:border-white/10 dark:bg-emerald-950/60 dark:shadow-black/20";
 

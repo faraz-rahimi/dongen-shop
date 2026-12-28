@@ -9,7 +9,17 @@ import { products, searchProducts } from "@/app/data/products";
 const countFormatter = new Intl.NumberFormat("fa-IR");
 const priceFormatter = new Intl.NumberFormat("fa-IR");
 
-export function SearchBox() {
+type SearchBoxProps = {
+  placement?: "header" | "bottom";
+};
+
+const dropdownPositionClass = {
+  header: "absolute inset-x-0 top-full z-50 mt-2",
+  bottom:
+    "fixed inset-x-3 bottom-[calc(var(--mobile-bottom-nav-height)+env(safe-area-inset-bottom)+0.5rem)] z-50",
+};
+
+export function SearchBox({ placement = "header" }: SearchBoxProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -121,7 +131,9 @@ export function SearchBox() {
       </form>
 
       {showDropdown && (
-        <div className="absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-emerald-900/10 bg-white shadow-xl shadow-emerald-950/20 dark:border-white/10 dark:bg-emerald-950 dark:shadow-black/50">
+        <div
+          className={`${dropdownPositionClass[placement]} overflow-hidden rounded-2xl border border-emerald-900/10 bg-white shadow-xl shadow-emerald-950/20 dark:border-white/10 dark:bg-emerald-950 dark:shadow-black/50`}
+        >
           {results.length > 0 ? (
             <>
               <div className="flex items-center justify-between gap-2 border-b border-emerald-900/10 px-3 py-2 dark:border-white/10">
