@@ -2,8 +2,21 @@
 
 import { create } from "zustand";
 import { persist, type PersistStorage, type StorageValue } from "zustand/middleware";
+import { products } from "@/app/data/products";
 
 export const CART_STORAGE_KEY = "dongen-shop-cart";
+export const MAX_CART_ITEM_QUANTITY = 99;
+
+const validProductIds = new Set(products.map((product) => product.id));
+
+function normalizeAmount(amount = 1) {
+  if (!Number.isFinite(amount)) return 1;
+  return Math.max(1, Math.floor(amount));
+}
+
+function clampQuantity(quantity: number) {
+  return Math.min(MAX_CART_ITEM_QUANTITY, Math.floor(quantity));
+}
 
 export type CartItems = Record<string, number>;
 
@@ -62,16 +75,18 @@ export function selectTotalQuantity(state: { items: CartItems }) {
 }
 
 function sanitizeCartItems(value: unknown): CartItems {
-  if (!value || typeof value !== "object") return {};
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
 
   const items: CartItems = {};
   for (const [productId, quantity] of Object.entries(value)) {
+    if (!validProductIds.has(productId)) continue;
+
     if (
       typeof quantity === "number" &&
       Number.isFinite(quantity) &&
       quantity >= 1
     ) {
-      items[productId] = Math.floor(quantity);
+      items[productId] = clampQuantity(quantity);
     }
   }
 
@@ -84,26 +99,48 @@ export const useCartStore = create<CartStore>()(
     (set) => ({
       items: {},
       addItem: (productId) =>
-        set((state) => ({
-          items: {
-            ...state.items,
-            [productId]: (state.items[productId] ?? 0) + 1,
-          },
-        })),
-      incrementItem: (productId, amount = 1) =>
         set((state) => {
-          const safeAmount = Math.max(1, Math.floor(amount));
+          if (!validProductIds.has(productId)) return state;
+
+          const currentQuantity = state.items[productId] ?? 0;
+          if (currentQuantity >= MAX_CART_ITEM_QUANTITY) return state;
+
           return {
             items: {
               ...state.items,
-              [productId]: (state.items[productId] ?? 0) + safeAmount,
+              [productId]: currentQuantity + 1,
+            },
+          };
+        }),
+      incrementItem: (productId, amount = 1) =>
+        set((state) => {
+          if (!validProductIds.has(productId)) return state;
+
+          const safeAmount = normalizeAmount(amount);
+          const currentQuantity = state.items[productId] ?? 0;
+          const nextQuantity = Math.min(
+            MAX_CART_ITEM_QUANTITY,
+            currentQuantity + safeAmount,
+          );
+
+          if (nextQuantity === currentQuantity) return state;
+
+          return {
+            items: {
+              ...state.items,
+              [productId]: nextQuantity,
             },
           };
         }),
       decrementItem: (productId, amount = 1) =>
         set((state) => {
-          const safeAmount = Math.max(1, Math.floor(amount));
-          const nextQuantity = (state.items[productId] ?? 0) - safeAmount;
+          if (!validProductIds.has(productId)) return state;
+
+          const currentQuantity = state.items[productId];
+          if (currentQuantity === undefined) return state;
+
+          const safeAmount = normalizeAmount(amount);
+          const nextQuantity = currentQuantity - safeAmount;
 
           if (nextQuantity > 0) {
             return {

@@ -32,6 +32,16 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# local-only tests, rules, and diagrams
+/tests/
+/vitest.config.mts
+/vitest.setup.ts
+/rules/
+/diagrams/
+/.cursor/
+/docs/
 
 # vercel
 .vercel

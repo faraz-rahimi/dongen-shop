@@ -75,7 +75,7 @@ export function ProductDetailSkeleton() {
         aria-hidden="true"
         className="fixed inset-x-0 bottom-[calc(var(--mobile-bottom-nav-height)+env(safe-area-inset-bottom))] z-50 animate-pulse border-t border-emerald-900/10 bg-white/95 shadow-[0_-6px_28px_rgba(6,78,59,0.16)] backdrop-blur md:bottom-0 dark:border-white/10 dark:bg-emerald-950/95 dark:shadow-black/50"
       >
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-3 pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-2.5 sm:gap-5 sm:px-4 sm:pt-3">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-3 pb-2.5 pt-2.5 sm:gap-5 sm:px-4 sm:pt-3 md:pb-[max(0.625rem,env(safe-area-inset-bottom))]">
           <div className={`h-6 w-28 shrink-0 rounded-full ${skeletonStrongClass}`} />
           <div className={`h-12 min-w-0 flex-1 rounded-lg ${skeletonStrongClass} sm:max-w-md`} />
         </div>

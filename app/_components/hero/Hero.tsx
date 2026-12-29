@@ -41,19 +41,19 @@ export function Hero() {
           <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[2rem] border border-emerald-100 bg-linear-to-br from-emerald-50 via-lime-50 to-amber-50 p-5 shadow-2xl shadow-emerald-900/10 ring-1 ring-emerald-900/5 dark:border-emerald-900 dark:from-emerald-950 dark:via-emerald-900/60 dark:to-amber-950/40 dark:shadow-black/40 dark:ring-white/5 sm:rounded-[2.5rem] sm:p-8">
             <span
               aria-hidden="true"
-              className="absolute right-4 top-4 text-lg text-amber-400 sm:right-8 sm:top-8 sm:text-2xl"
+              className="absolute right-4 top-4 text-[clamp(1.125rem,4.5vw,1.5rem)] text-amber-400 sm:right-8 sm:top-8"
             >
               ✦
             </span>
             <span
               aria-hidden="true"
-              className="absolute bottom-5 left-5 text-base text-emerald-400 sm:bottom-10 sm:left-10 sm:text-xl"
+              className="absolute bottom-5 left-5 text-[clamp(1rem,4vw,1.25rem)] text-emerald-400 sm:bottom-10 sm:left-10"
             >
               ✧
             </span>
             <span
               aria-hidden="true"
-              className="absolute left-4 top-8 text-base text-emerald-300 sm:left-8 sm:top-14 sm:text-lg"
+              className="absolute left-4 top-8 text-[clamp(1rem,4vw,1.125rem)] text-emerald-300 sm:left-8 sm:top-14"
             >
               ✦
             </span>

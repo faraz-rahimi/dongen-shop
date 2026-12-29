@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { categories, type CategoryId } from "@/app/data/categories";
 import { filterProducts, products } from "@/app/data/products";
 import { Header } from "../_components/header/Header";
@@ -15,9 +15,24 @@ import {
 
 const countFormatter = new Intl.NumberFormat("fa-IR");
 
-const PRICE_MIN = Math.min(...products.map((product) => product.price));
-const PRICE_MAX = Math.max(...products.map((product) => product.price));
+const productPrices = products.map((product) => product.price);
+const PRICE_MIN = productPrices.length > 0 ? Math.min(...productPrices) : 0;
+const PRICE_MAX = productPrices.length > 0 ? Math.max(...productPrices) : 0;
 const PRICE_STEP = 5000;
+
+const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+
+function normalizePriceInput(value: string) {
+  return value
+    .replace(/[۰-۹]/g, (digit) =>
+      String(PERSIAN_DIGITS.indexOf(digit)),
+    )
+    .replace(/[٠-٩]/g, (digit) =>
+      String(ARABIC_DIGITS.indexOf(digit)),
+    )
+    .replace(/[^\d]/g, "");
+}
 
 const priceInputClass =
   "h-10 w-full rounded-xl border border-emerald-900/10 bg-background px-2.5 text-[clamp(0.78rem,3.2vw,0.9rem)] font-bold text-emerald-950 outline-none transition-colors focus:border-emerald-500 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-emerald-700 dark:border-white/10 dark:bg-emerald-950/40 dark:text-emerald-50 dark:focus-visible:outline-emerald-400";
@@ -33,16 +48,31 @@ export default function ProductsPage() {
       <Header />
       <main className="flex-1 bg-background">
         <Suspense fallback={<ProductsPageSkeleton />}>
-          <ProductsPageContent />
+          <ProductsPageContentWithQuery />
         </Suspense>
       </main>
     </>
   );
 }
 
-function ProductsPageContent() {
+function ProductsPageContentWithQuery() {
   const searchParams = useSearchParams();
   const requestedCategoryId = searchParams.get("category");
+
+  return (
+    <ProductsPageContent
+      key={requestedCategoryId ?? "all"}
+      requestedCategoryId={requestedCategoryId}
+    />
+  );
+}
+
+function ProductsPageContent({
+  requestedCategoryId,
+}: {
+  requestedCategoryId: string | null;
+}) {
+  const router = useRouter();
   const requestedCategory = categories.find(
     (category) => category.id === requestedCategoryId,
   );
@@ -127,6 +157,10 @@ function ProductsPageContent() {
   function resetFilters() {
     setSelectedCategories(categories.map((category) => category.id));
     applyPriceRange(PRICE_MIN, PRICE_MAX);
+
+    if (requestedCategoryId !== null) {
+      router.replace("/products");
+    }
   }
 
   const selectedCategoryNames = categories
@@ -149,8 +183,10 @@ function ProductsPageContent() {
     .filter(({ products: groupProducts }) => groupProducts.length > 0);
 
   const priceSpan = PRICE_MAX - PRICE_MIN;
-  const minPercent = ((minPrice - PRICE_MIN) / priceSpan) * 100;
-  const maxPercent = ((maxPrice - PRICE_MIN) / priceSpan) * 100;
+  const minPercent =
+    priceSpan > 0 ? ((minPrice - PRICE_MIN) / priceSpan) * 100 : 0;
+  const maxPercent =
+    priceSpan > 0 ? ((maxPrice - PRICE_MIN) / priceSpan) * 100 : 100;
   const isPriceFiltered = minPrice > PRICE_MIN || maxPrice < PRICE_MAX;
 
   return (
@@ -170,7 +206,7 @@ function ProductsPageContent() {
 
           <div className="grid gap-4 lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start lg:gap-5">
             <aside
-              aria-label="فیلتر دسته‌بندی محصولات"
+              aria-label="فیلتر محصولات"
               className={`rounded-2xl ${surfaceClass} p-3 sm:p-4 lg:sticky lg:top-4`}
             >
               <details className="group">
@@ -304,7 +340,7 @@ function ProductsPageContent() {
                         onBlur={commitMinPriceInput}
                         onChange={(event) =>
                           setMinPriceInput(
-                            event.target.value.replace(/[^\d]/g, ""),
+                            normalizePriceInput(event.target.value),
                           )
                         }
                         onKeyDown={(event) => {
@@ -326,7 +362,7 @@ function ProductsPageContent() {
                         onBlur={commitMaxPriceInput}
                         onChange={(event) =>
                           setMaxPriceInput(
-                            event.target.value.replace(/[^\d]/g, ""),
+                            normalizePriceInput(event.target.value),
                           )
                         }
                         onKeyDown={(event) => {
