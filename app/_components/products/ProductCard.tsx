@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Product } from "@/app/data/products";
+import type { Product } from "@/app/_data/products";
 import { AddToCartControl } from "../cart/AddToCartControl";
 import { surfaceClass } from "../ui/styles";
 
