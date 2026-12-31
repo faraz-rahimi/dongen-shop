@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { products } from "@/app/data/products";
+import { products } from "@/app/_data/products";
 import { iconButtonClass } from "../ui/styles";
 import { ProductCard } from "./ProductCard";
 
