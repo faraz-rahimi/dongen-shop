@@ -1,0 +1,364 @@
+[
+  {
+    "id": "lucky-clover-keychain",
+    "name": "آویز کلید شبدر شانس",
+    "category": "آویز کلید",
+    "description": "آویز کلید کوچک با شبدر چهارپر برای آویز کردن به کلیدها و کیف.",
+    "price": 320000,
+    "badge": "پرفروش هفته"
+  },
+  {
+    "id": "forest-leaf-keychain",
+    "name": "آویز کلید برگ درخت",
+    "category": "آویز کلید",
+    "description": "آویز کلید سبز و کوچک با طرح برگ برای همراه داشتن حس طبیعت.",
+    "price": 240000,
+    "badge": "پرفروش هفته"
+  },
+  {
+    "id": "magic-cat-keychain",
+    "name": "آویز کلید گربه جادویی",
+    "category": "آویز کلید",
+    "description": "آویز کلید بامزه با طرح گربه و چشم‌های درشت و براق.",
+    "price": 280000,
+    "badge": "پرفروش هفته"
+  },
+  {
+    "id": "starry-keychain",
+    "name": "آویز کلید ستاره‌ای",
+    "category": "آویز کلید",
+    "description": "آویز کلید براق با ستاره‌های کوچک برای کلیدها و کیف.",
+    "price": 260000
+  },
+  {
+    "id": "mushroom-keychain",
+    "name": "آویز کلید قارچ جادویی",
+    "category": "آویز کلید",
+    "description": "آویز کلید کیوت با طرح قارچ و نقطه‌های رنگی.",
+    "price": 230000
+  },
+  {
+    "id": "moon-keychain",
+    "name": "آویز کلید هلال ماه",
+    "category": "آویز کلید",
+    "description": "آویز کلید ظریف با هلال ماه و زنگولهٔ کوچک.",
+    "price": 290000
+  },
+  {
+    "id": "heart-keychain",
+    "name": "آویز کلید قلب کوچک",
+    "category": "آویز کلید",
+    "description": "آویز کلید ظریف با قلب براق و حلقهٔ نقره‌ای.",
+    "price": 250000
+  },
+  {
+    "id": "rainbow-keychain",
+    "name": "آویز کلید رنگین‌کمان",
+    "category": "آویز کلید",
+    "description": "آویز کلید شاد با طرح رنگین‌کمان و ابر کوچک.",
+    "price": 270000
+  },
+  {
+    "id": "bell-keychain",
+    "name": "آویز کلید زنگوله‌ای",
+    "category": "آویز کلید",
+    "description": "آویز کلید کوچک با زنگولهٔ برنجی و روبان سبز.",
+    "price": 220000
+  },
+  {
+    "id": "crown-keychain",
+    "name": "آویز کلید تاج کوچک",
+    "category": "آویز کلید",
+    "description": "آویز کلید براق با طرح تاج کوچک برای کیف و کلید.",
+    "price": 310000
+  },
+  {
+    "id": "silver-moon-earrings",
+    "name": "گوشواره ماه نقره‌ای",
+    "category": "گوشواره",
+    "description": "گوشواره‌های ظریف با هلال ماه و ستاره‌های کوچک برای روزهای خاص.",
+    "price": 480000,
+    "badge": "پرفروش هفته"
+  },
+  {
+    "id": "little-sun-earrings",
+    "name": "گوشواره خورشید کوچک",
+    "category": "گوشواره",
+    "description": "گوشواره‌های طلایی کوچک با طرح خورشید برای روزهای آفتابی.",
+    "price": 410000,
+    "badge": "پرفروش هفته"
+  },
+  {
+    "id": "pearl-earrings",
+    "name": "گوشواره مرواریدی",
+    "category": "گوشواره",
+    "description": "گوشواره‌های ظریف با مرواریدهای کوچک و درخشان.",
+    "price": 450000,
+    "badge": "پرفروش هفته"
+  },
+  {
+    "id": "star-drop-earrings",
+    "name": "گوشواره آویز ستاره‌ای",
+    "category": "گوشواره",
+    "description": "گوشواره‌های آویز با ستاره‌های ریز و درخشان.",
+    "price": 390000
+  },
+  {
+    "id": "flower-hoop-earrings",
+    "name": "گوشواره حلقه‌ای گل",
+    "category": "گوشواره",
+    "description": "گوشواره‌های حلقه‌ای با گل‌های کوچک بهاری.",
+    "price": 370000
+  },
+  {
+    "id": "butterfly-stud-earrings",
+    "name": "گوشواره میخی پروانه‌ای",
+    "category": "گوشواره",
+    "description": "گوشواره‌های میخی ظریف با طرح پروانه.",
+    "price": 340000
+  },
+  {
+    "id": "cherry-earrings",
+    "name": "گوشواره گیلاسی",
+    "category": "گوشواره",
+    "description": "گوشواره‌های آویز با جفت گیلاس قرمز و براق.",
+    "price": 360000
+  },
+  {
+    "id": "raindrop-earrings",
+    "name": "گوشواره قطره باران",
+    "category": "گوشواره",
+    "description": "گوشواره‌های ظریف با آویز قطره‌های شیشه‌ای.",
+    "price": 420000
+  },
+  {
+    "id": "clover-earrings",
+    "name": "گوشواره شبدر شانس",
+    "category": "گوشواره",
+    "description": "گوشواره‌های میخی کوچک با طرح شبدر چهارپر.",
+    "price": 330000
+  },
+  {
+    "id": "hoop-twist-earrings",
+    "name": "گوشواره حلقه‌ای پیچ‌خورده",
+    "category": "گوشواره",
+    "description": "گوشواره‌های حلقه‌ای با پیچش ظریف و طلایی.",
+    "price": 380000
+  },
+  {
+    "id": "turquoise-eye-necklace",
+    "name": "گردنبند چشم فیروزه‌ای",
+    "category": "گردنبند",
+    "description": "گردنبند ظریف با سنگ فیروزه‌ای برای کامل کردن استایل روزمره.",
+    "price": 520000,
+    "badge": "پرفروش هفته"
+  },
+  {
+    "id": "rainy-cloud-necklace",
+    "name": "گردنبند ابر بارانی",
+    "category": "گردنبند",
+    "description": "گردنبند ظریف با طرح ابر و قطره‌های باران برای روزهای آرام.",
+    "price": 380000,
+    "badge": "پرفروش هفته"
+  },
+  {
+    "id": "crescent-moon-necklace",
+    "name": "گردنبند هلال ماه",
+    "category": "گردنبند",
+    "description": "گردنبند ظریف با آویز هلال ماه و زنجیر نازک.",
+    "price": 470000
+  },
+  {
+    "id": "clover-necklace",
+    "name": "گردنبند شبدر شانس",
+    "category": "گردنبند",
+    "description": "گردنبند کوچک با آویز شبدر چهارپر برای روزهای خوش.",
+    "price": 430000
+  },
+  {
+    "id": "star-pendant-necklace",
+    "name": "گردنبند آویز ستاره",
+    "category": "گردنبند",
+    "description": "گردنبند ساده با آویز ستارهٔ براق.",
+    "price": 360000
+  },
+  {
+    "id": "heart-locket-necklace",
+    "name": "گردنبند آویز قلب",
+    "category": "گردنبند",
+    "description": "گردنبند ظریف با آویز قلب کوچک و براق.",
+    "price": 440000
+  },
+  {
+    "id": "rainbow-necklace",
+    "name": "گردنبند رنگین‌کمان",
+    "category": "گردنبند",
+    "description": "گردنبند ظریف با آویز رنگین‌کمان و ابر کوچک.",
+    "price": 390000
+  },
+  {
+    "id": "sun-pendant-necklace",
+    "name": "گردنبند آویز خورشید",
+    "category": "گردنبند",
+    "description": "گردنبند طلایی با آویز خورشید درخشان.",
+    "price": 410000
+  },
+  {
+    "id": "leaf-pendant-necklace",
+    "name": "گردنبند آویز برگ",
+    "category": "گردنبند",
+    "description": "گردنبند سبز و ظریف با آویز برگ کوچک.",
+    "price": 350000
+  },
+  {
+    "id": "butterfly-necklace",
+    "name": "گردنبند پروانه‌ای",
+    "category": "گردنبند",
+    "description": "گردنبند نازک با آویز پروانهٔ براق.",
+    "price": 460000
+  },
+  {
+    "id": "shooting-star-phone-charm",
+    "name": "آویز موبایل ستاره دنباله‌دار",
+    "category": "آویز موبایل",
+    "description": "آویز موبایل سبک با ستاره‌های کوچک برای همراهی همیشگی.",
+    "price": 190000,
+    "badge": "پرفروش هفته"
+  },
+  {
+    "id": "cute-bear-phone-charm",
+    "name": "آویز موبایل خرس کیوت",
+    "category": "آویز موبایل",
+    "description": "آویز موبایل کوچک با عروسک خرس کیوت که همیشه همراهت است.",
+    "price": 170000,
+    "badge": "پرفروش هفته"
+  },
+  {
+    "id": "bunny-phone-charm",
+    "name": "آویز موبایل خرگوش کوچک",
+    "category": "آویز موبایل",
+    "description": "آویز موبایل نرم و سبک با عروسک خرگوش کیوت.",
+    "price": 180000
+  },
+  {
+    "id": "cloud-phone-charm",
+    "name": "آویز موبایل ابری",
+    "category": "آویز موبایل",
+    "description": "آویز موبایل با ابر سفید و مهره‌های رنگی.",
+    "price": 160000
+  },
+  {
+    "id": "cherry-phone-charm",
+    "name": "آویز موبایل گیلاسی",
+    "category": "آویز موبایل",
+    "description": "آویز موبایل بامزه با جفت گیلاس قرمز.",
+    "price": 175000
+  },
+  {
+    "id": "planet-phone-charm",
+    "name": "آویز موبایل سیاره‌ای",
+    "category": "آویز موبایل",
+    "description": "آویز موبایل با سیاره‌های کوچک و حلقه‌های رنگی.",
+    "price": 210000
+  },
+  {
+    "id": "panda-phone-charm",
+    "name": "آویز موبایل پاندا",
+    "category": "آویز موبایل",
+    "description": "آویز موبایل بامزه با عروسک پاندای کوچک.",
+    "price": 185000
+  },
+  {
+    "id": "frog-phone-charm",
+    "name": "آویز موبایل قورباغه",
+    "category": "آویز موبایل",
+    "description": "آویز موبایل سبز و کیوت با طرح قورباغه.",
+    "price": 165000
+  },
+  {
+    "id": "heart-phone-charm",
+    "name": "آویز موبایل قلب",
+    "category": "آویز موبایل",
+    "description": "آویز موبایل ظریف با قلب براق و مهره‌های صورتی.",
+    "price": 195000
+  },
+  {
+    "id": "star-phone-charm",
+    "name": "آویز موبایل ستاره",
+    "category": "آویز موبایل",
+    "description": "آویز موبایل کوچک با ستارهٔ طلایی و روبان.",
+    "price": 155000
+  },
+  {
+    "id": "magic-heart-bracelet",
+    "name": "دستبند قلب جادویی",
+    "category": "دستبند",
+    "description": "دستبند ظریف با قلب کوچک؛ یک هدیه‌ی کیوت و دوست‌داشتنی.",
+    "price": 350000,
+    "badge": "پرفروش هفته"
+  },
+  {
+    "id": "butterfly-bracelet",
+    "name": "دستبند پروانه‌ای",
+    "category": "دستبند",
+    "description": "دستبند نازک با پروانه‌های ریز و براق برای استایل دخترانه.",
+    "price": 310000,
+    "badge": "پرفروش هفته"
+  },
+  {
+    "id": "pearl-chain-bracelet",
+    "name": "دستبند زنجیری مرواریدی",
+    "category": "دستبند",
+    "description": "دستبند ظریف با مهره‌های مرواریدی کوچک.",
+    "price": 390000
+  },
+  {
+    "id": "star-charm-bracelet",
+    "name": "دستبند آویز ستاره",
+    "category": "دستبند",
+    "description": "دستبند نازک با آویزهای ستاره‌ای براق.",
+    "price": 330000
+  },
+  {
+    "id": "clover-bracelet",
+    "name": "دستبند شبدر شانس",
+    "category": "دستبند",
+    "description": "دستبند سبز و ظریف با آویز شبدر چهارپر.",
+    "price": 300000
+  },
+  {
+    "id": "rainbow-bead-bracelet",
+    "name": "دستبند مهره‌ای رنگین‌کمان",
+    "category": "دستبند",
+    "description": "دستبند مهره‌ای شاد با رنگ‌های رنگین‌کمان.",
+    "price": 280000
+  },
+  {
+    "id": "sun-bracelet",
+    "name": "دستبند خورشید",
+    "category": "دستبند",
+    "description": "دستبند ظریف با آویز خورشید کوچک.",
+    "price": 320000
+  },
+  {
+    "id": "moon-bracelet",
+    "name": "دستبند هلال ماه",
+    "category": "دستبند",
+    "description": "دستبند نازک با آویز هلال ماه و ستاره.",
+    "price": 340000
+  },
+  {
+    "id": "flower-bracelet",
+    "name": "دستبند گل بهاری",
+    "category": "دستبند",
+    "description": "دستبند ظریف با گل‌های کوچک رنگی.",
+    "price": 290000
+  },
+  {
+    "id": "heart-chain-bracelet",
+    "name": "دستبند زنجیری قلب",
+    "category": "دستبند",
+    "description": "دستبند زنجیری با آویز قلب براق.",
+    "price": 360000
+  }
+]
