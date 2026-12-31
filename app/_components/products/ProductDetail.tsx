@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { categories } from "@/app/data/categories";
-import { products, type Product } from "@/app/data/products";
+import { categories } from "@/app/_data/categories";
+import { products, type Product } from "@/app/_data/products";
 import { AddToCartControl } from "../cart/AddToCartControl";
 import { surfaceClass } from "../ui/styles";
 import { RelatedProductsSlider } from "./RelatedProductsSlider";
