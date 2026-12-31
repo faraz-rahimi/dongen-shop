@@ -4,7 +4,7 @@ import Link from "next/link";
 import {
   selectTotalQuantity,
   useCartStore,
-} from "@/app/store/cartStore";
+} from "@/app/_store/cartStore";
 import { headerIconButtonClass } from "../ui/styles";
 
 const countFormatter = new Intl.NumberFormat("fa-IR");
