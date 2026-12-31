@@ -1,6 +1,6 @@
 "use client";
 
-import { useIsMobile } from "@/app/hooks/useIsMobile";
+import { useIsMobile } from "@/app/_hooks/useIsMobile";
 import { CartLink } from "../header/CartLink";
 import { SearchBox } from "../header/SearchBox";
 import { ThemeToggle } from "../header/ThemeToggle";
