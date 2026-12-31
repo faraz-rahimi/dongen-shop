@@ -2,7 +2,7 @@
 
 import { create } from "zustand";
 import { persist, type PersistStorage, type StorageValue } from "zustand/middleware";
-import { products } from "@/app/data/products";
+import { products } from "@/app/_data/products";
 
 export const CART_STORAGE_KEY = "dongen-shop-cart";
 export const MAX_CART_ITEM_QUANTITY = 99;
