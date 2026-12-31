@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Header } from "@/app/_components/header/Header";
 import { ProductDetail } from "@/app/_components/products/ProductDetail";
-import { products } from "@/app/data/products";
+import { products } from "@/app/_data/products";
 
 export function generateStaticParams() {
   return products.map((product) => ({ id: product.id }));
