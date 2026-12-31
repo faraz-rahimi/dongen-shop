@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { categories } from "@/app/data/categories";
+import { categories } from "@/app/_data/categories";
 
 const quickLinks = [
   { href: "/", label: "صفحه اصلی" },
