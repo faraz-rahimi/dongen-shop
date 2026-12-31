@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { FormEvent } from "react";
-import { products, searchProducts } from "@/app/data/products";
+import { products, searchProducts } from "@/app/_data/products";
 
 const countFormatter = new Intl.NumberFormat("fa-IR");
 const priceFormatter = new Intl.NumberFormat("fa-IR");
