@@ -15,12 +15,13 @@ const vazirmatn = Vazirmatn({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://YOUR-DOMAIN.com"),
+
   authors: [{ name: "Faraz Rahimi" }],
+
   verification: {
     google: "rBzWf6lz-iukbvUPhwC8bOH4SLUZ5lETa2GChJWn5Nc",
   },
-  export const metadata: Metadata = {
-  metadataBase: new URL("https://YOUR-DOMAIN.com"),
 
   title: {
     default: "دانجن شاپ | فروشگاه آنلاین چارم و اکسسوری فانتزی",
@@ -45,7 +46,6 @@ export const metadata: Metadata = {
     "خرید اکسسوری",
     "خرید آنلاین چارم",
   ],
-};
 };
 
 export const viewport: Viewport = {
@@ -78,7 +78,7 @@ export default function RootLayout({
       lang="fa"
       dir="rtl"
       suppressHydrationWarning
-      className={`${vazirmatn.variable} h-full w-full antialiased`}
+      className={\`\${vazirmatn.variable} h-full w-full antialiased\`}
     >
       <body className="flex min-h-full flex-col">
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
