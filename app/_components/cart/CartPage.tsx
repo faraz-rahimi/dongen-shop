@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { products, type Product } from "@/app/data/products";
-import { useCartStore } from "@/app/store/cartStore";
-import { useCartHydrated } from "@/app/store/useCartHydrated";
+import { products, type Product } from "@/app/_data/products";
+import { useCartStore } from "@/app/_store/cartStore";
+import { useCartHydrated } from "@/app/_store/useCartHydrated";
 import { primaryButtonClass, surfaceClass } from "../ui/styles";
 import { AddToCartControl } from "./AddToCartControl";
 import { CartSkeleton } from "./CartSkeleton";
