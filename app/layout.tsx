@@ -15,13 +15,37 @@ const vazirmatn = Vazirmatn({
 });
 
 export const metadata: Metadata = {
-  title: "دانجن شاپ",
-  description:
-    "دانجن شاپ یک فروشگاه کوچک برای چارم‌های کیوت و زیبا است که تازگی شروع به فعالیت کرده است و منتظر خرید شماست.",
   authors: [{ name: "Faraz Rahimi" }],
   verification: {
     google: "rBzWf6lz-iukbvUPhwC8bOH4SLUZ5lETa2GChJWn5Nc",
   },
+  export const metadata: Metadata = {
+  metadataBase: new URL("https://YOUR-DOMAIN.com"),
+
+  title: {
+    default: "دانجن شاپ | فروشگاه آنلاین چارم و اکسسوری فانتزی",
+    template: "%s | دانجن شاپ",
+  },
+
+  description:
+    "دانجن شاپ؛ فروشگاه آنلاین انواع چارم، آویز کیف، آویز موبایل، جاکلیدی فانتزی و اکسسوری‌های کیوت و خاص.",
+
+  keywords: [
+    "دانجن شاپ",
+    "Dungeon Shop",
+    "خرید چارم",
+    "فروشگاه چارم",
+    "چارم فانتزی",
+    "چارم کیوت",
+    "آویز کیف",
+    "آویز موبایل",
+    "جاکلیدی فانتزی",
+    "اکسسوری فانتزی",
+    "اکسسوری کیوت",
+    "خرید اکسسوری",
+    "خرید آنلاین چارم",
+  ],
+};
 };
 
 export const viewport: Viewport = {
