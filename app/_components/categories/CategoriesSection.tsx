@@ -1,4 +1,4 @@
-import { categories } from "@/app/data/categories";
+import { categories } from "@/app/_data/categories";
 import { CategoryCard } from "./CategoryCard";
 
 export function CategoriesSection() {
