@@ -1,4 +1,4 @@
-import type { Category, CategoryId } from "@/app/data/categories";
+import type { Category, CategoryId } from "@/app/_data/categories";
 import Link from "next/link";
 import { surfaceClass } from "../ui/styles";
 
