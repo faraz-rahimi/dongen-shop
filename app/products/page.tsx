@@ -2,8 +2,8 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { categories, type CategoryId } from "@/app/data/categories";
-import { filterProducts, products } from "@/app/data/products";
+import { categories, type CategoryId } from "@/app/_data/categories";
+import { filterProducts, products } from "@/app/_data/products";
 import { Header } from "../_components/header/Header";
 import { ProductCard } from "../_components/products/ProductCard";
 import { ProductsPageSkeleton } from "../_components/products/ProductsPageSkeleton";
