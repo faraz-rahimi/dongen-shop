@@ -75,10 +75,10 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="fa"
-      dir="rtl"
-      suppressHydrationWarning
-      className={\`\${vazirmatn.variable} h-full w-full antialiased\`}
+    lang="fa"
+    dir="rtl"
+    suppressHydrationWarning
+    className={`${vazirmatn.variable} h-full w-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
