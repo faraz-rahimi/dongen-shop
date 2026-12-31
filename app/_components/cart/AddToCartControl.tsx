@@ -8,7 +8,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { useCartStore } from "@/app/store/cartStore";
+import { useCartStore } from "@/app/_store/cartStore";
 import { primaryButtonClass } from "../ui/styles";
 
 const HOLD_DELAY_MS = 400;
