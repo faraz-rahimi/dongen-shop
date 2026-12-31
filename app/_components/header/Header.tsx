@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useIsMobile } from "@/app/hooks/useIsMobile";
+import { useIsMobile } from "@/app/_hooks/useIsMobile";
 import { CartLink } from "./CartLink";
 import { SearchBox } from "./SearchBox";
 import { ThemeToggle } from "./ThemeToggle";
