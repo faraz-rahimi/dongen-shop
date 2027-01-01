@@ -6,7 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap:
-      "https://faraz-rahimi-portfolio.onrender.com/sitemap.xml",
+    sitemap: "https://dongen-shop.onrender.com/sitemap.ts",
   };
 }
