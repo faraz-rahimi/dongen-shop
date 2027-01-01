@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://dongen-shop.onrender.com/sitemap.ts",
+    sitemap: "https://dongen-shop.onrender.com/sitemap.xml",
   };
 }
